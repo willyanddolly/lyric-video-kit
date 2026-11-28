@@ -86,7 +86,7 @@ What changed in each version is in `CHANGELOG.md`.
 | `example/` | the example song and its timed lyrics (not MIT; see its README) |
 
 ## Go deeper
-Want to know how each part works? There's a short free class for each one, about six minutes each.
+Want to know how each part works? There's a short free class for each one, about eight minutes each.
 
 | The part | The class | What it teaches |
 |---|---|---|
@@ -95,6 +95,6 @@ Want to know how each part works? There's a short free class for each one, about
 | the frames | **Make It Move** | how pages of pictures become a video |
 | a voice of your own | **Give Your Short a Voice** | giving a character a voice on your own computer |
 
-[class links: go here as each class is released]
+The classes are in progress. Each one goes up at [makenotmolt.com](https://makenotmolt.com) when it's out.
 
 Code, docs and example pictures: MIT. The example song: see `example/README.md`.
