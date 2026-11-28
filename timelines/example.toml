@@ -1,4 +1,4 @@
-# Example timeline: "Make, Not Molt" (nossilg), the kit's example song.
+# Example timeline: "Make, Not Molt" (Willy and Dolly), the kit's example song.
 #
 # A timeline is just text. Each [[shot]] says WHEN a picture starts and HOW it moves; it lasts
 # until the next shot starts. Change a line, re-render, and only that shot is redrawn.

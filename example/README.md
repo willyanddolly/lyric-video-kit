@@ -1,6 +1,6 @@
 # The example song
 
-**"Make, Not Molt"**, written by nossilg with Claude, made in Suno (2026-11-10, indie-pop take, 2:47).
+**"Make, Not Molt"**, written by Willy and Dolly (willyanddolly.com) with Claude, made in Suno (2026-11-10, indie-pop take, 2:47).
 
 - `make-not-molt.mp3`: the song
 - `make-not-molt-lyrics.txt`: the lyrics, one sung line per line
