@@ -1,0 +1,8 @@
+build/
+out/
+__pycache__/
+*.part
+dist/
+
+# signing keys: only the public key belongs here (minisign.pub); the secret key lives in ~/.minisign
+*.key

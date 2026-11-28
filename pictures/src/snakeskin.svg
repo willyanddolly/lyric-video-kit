@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#1B1B2F"/>
+<rect y="700" width="1920" height="380" fill="#3A3A5C"/>
+<path d="M300 760 C 600 620, 800 900, 1100 760 S 1500 640, 1650 740" fill="none" stroke="#FFF8EC" stroke-width="70" stroke-linecap="round" opacity=".35"/>
+<path d="M300 760 C 600 620, 800 900, 1100 760 S 1500 640, 1650 740" fill="none" stroke="#FFF8EC" stroke-width="70" stroke-linecap="round" stroke-dasharray="6 26" opacity=".6"/>
+<g transform="translate(1180,250)">
+ <rect x="0" y="0" width="420" height="320" rx="20" fill="#FFF8EC"/>
+ <rect x="0" y="0" width="420" height="80" rx="20" fill="#FF5A36"/>
+ <text x="210" y="58" font-family="monospace" font-weight="bold" font-size="46" text-anchor="middle" fill="#FFF8EC">SATURDAY</text>
+ <g stroke="#1B1B2F" stroke-width="10" stroke-linecap="round"><path d="M80 150 l260 140"/><path d="M340 150 l-260 140"/></g>
+</g>
+</svg>

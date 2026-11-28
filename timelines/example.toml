@@ -1,0 +1,125 @@
+# Example timeline: "Make, Not Molt" (nossilg), the kit's example song.
+#
+# A timeline is just text. Each [[shot]] says WHEN a picture starts and HOW it moves; it lasts
+# until the next shot starts. Change a line, re-render, and only that shot is redrawn.
+#
+# Times can be:  seconds (12.5)  |  "m:ss.xx" ("0:54.5")  |  "L<n>" = lyric line n of the .lrc,
+# 0.4 s early, so pictures land just before the words (L1 is the first lyric line).
+#
+#   ./render.py timelines/example.toml --to 0:56 --preview     # the 56 s demo cut, fast
+#   ./render.py timelines/example.toml                         # the whole song, 1080p
+
+[video]
+audio = "example/make-not-molt.mp3"
+lyrics = "example/make-not-molt.lrc"
+
+[style]          # colors for title cards and lyrics; font = any installed font family
+bg = "#1B1B2F"
+fg = "#FFF8EC"
+accent = "#FF5A36"
+font = "monospace"
+
+[lyrics]
+spoken = [["0:00", "0:13"], ["L55", "2:47"]]   # these lines show in the italic "spoken" style
+
+[visualizer]
+height = 0       # e.g. 160 for frequency bars along the bottom
+full = []        # e.g. [["L40", "L44"]] for a full-screen spectrum during those lines
+
+# Cold open: "Okay. Put the phone down." / "No. The other phone."
+[[shot]]
+start = 0
+asset = "pictures/phone.png"
+motion = "still"
+
+# Verse 1: the feed that never ends
+[[shot]]
+start = "L3"
+asset = "pictures/phone.png"
+motion = "kenburns"
+
+# Pre-chorus: "A snake sheds a skin ... I shed a Saturday"
+[[shot]]
+start = "L7"
+asset = "pictures/snakeskin.png"
+motion = "pan-right"
+
+# Chorus 1
+[[shot]]
+start = "L11"
+asset = "pictures/laptop.png"
+motion = "kenburns"
+
+[[shot]]
+start = "L15"
+asset = "card:MAKE, NOT MOLT"
+size = 0.13
+
+[[shot]]
+start = "L17"
+asset = "pictures/laptop.png"
+motion = "kenburns-out"
+
+# ---- the demo cut ends here (--to 0:56) ----
+
+[[shot]]
+start = "0:54.5"
+asset = "gen:nebula"
+motion = "kenburns"
+
+# Verse 2: the lobsters
+[[shot]]
+start = "L19"
+asset = "pictures/lobsters.png"
+motion = "kenburns"
+
+# Call and response
+[[shot]]
+start = "L25"
+asset = "pictures/lobsters.png"
+motion = "pan-left"
+transition = "slideleft"
+
+# Chorus 2
+[[shot]]
+start = "L32"
+asset = "pictures/laptop.png"
+motion = "kenburns"
+
+[[shot]]
+start = "L36"
+asset = "card:MAKE, NOT MOLT"
+size = 0.13
+
+# Bridge: "a picture and a timeline and a song"
+[[shot]]
+start = "L40"
+asset = "pictures/timeline.png"
+motion = "kenburns"
+
+[[shot]]
+start = "L44"
+asset = "gen:nebula"
+motion = "kenburns-out"
+
+# Final chorus
+[[shot]]
+start = "L47"
+asset = "pictures/laptop.png"
+motion = "kenburns"
+
+[[shot]]
+start = "L51"
+asset = "card:MAKE, NOT MOLT"
+size = 0.13
+
+[[shot]]
+start = "2:33"
+asset = "card:YOUR TURN"
+size = 0.16
+
+# Captions for the parts with no words (make-vtt.py)
+[[cue]]
+start = "0:54.5"
+end = "1:00.0"
+text = "[instrumental]"

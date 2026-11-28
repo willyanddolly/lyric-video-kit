@@ -1,0 +1,26 @@
+# One entry per picture (or video clip) a timeline may use. render.py REFUSES to render if a
+# shot uses a file that is missing here, or whose license is not one of:
+#   public-domain, cc0, mit, cc-by, own-ai, own
+# "own" = you made it. "own-ai" = you generated it with a tool whose terms give you the rights.
+# cc-by needs an attribution line; it goes into out/credits.txt for your video description.
+# card:... and gen:... shots are drawn by render.py itself and need no entry.
+
+["pictures/phone.png"]
+license = "own"
+attribution = "lyric-video-kit example art (pictures/src/phone.svg), MIT"
+
+["pictures/snakeskin.png"]
+license = "own"
+attribution = "lyric-video-kit example art (pictures/src/snakeskin.svg), MIT"
+
+["pictures/laptop.png"]
+license = "own"
+attribution = "lyric-video-kit example art (pictures/src/laptop.svg), MIT"
+
+["pictures/lobsters.png"]
+license = "own"
+attribution = "lyric-video-kit example art (pictures/src/lobsters.svg), MIT"
+
+["pictures/timeline.png"]
+license = "own"
+attribution = "lyric-video-kit example art (pictures/src/timeline.svg), MIT"
