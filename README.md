@@ -31,7 +31,7 @@ Two ways in. Both work the same from here on.
 You need **Python 3.11+** and **ffmpeg** (and [uv](https://docs.astral.sh/uv/) later, for timing lyrics).
 
 ```
-git clone https://github.com/nossilg/lyric-video-kit && cd lyric-video-kit
+git clone https://github.com/willyanddolly/lyric-video-kit && cd lyric-video-kit
 ./render.py timelines/example.toml --to 0:56 --preview
 ```
 Open `out/example-preview.mp4`. That's the first 56 seconds of "Make, Not Molt", drawn from 5 pictures, one timeline file and a timed lyric file.
