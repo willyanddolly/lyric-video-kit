@@ -21,6 +21,34 @@ for m in $(find "$SCAN" -type f \( -name '*.mp3' -o -name '*.mp4' -o -name '*.m4
   if ffprobe -v error -show_entries format_tags -of default=nw=1 "$m" | grep -a -i -E "$WORDS"; then echo "Stopped: tags in $m"; rm -f "dist/$NAME.zip"; exit 1; fi
 done
 
+# the pictures' hidden details (camera, place, names): needs exiftool, and it's one more layer of care, not a guarantee
+if command -v exiftool >/dev/null; then
+  PICS=$(find "$SCAN" -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' -o -iname '*.tif' -o -iname '*.tiff' -o -iname '*.heic' \))
+  if [ -n "$PICS" ] && exiftool -q -q -a -s -G1 --System:all --File:all --ExifTool:all $PICS | grep -a -i -E "GPS|$WORDS"; then
+    echo "Stopped: a picture above carries a place or a word from the list. Clean it (exiftool -all= or mat2) and commit again."; rm -f "dist/$NAME.zip"; exit 1
+  fi
+else
+  echo "Pictures' hidden details not checked: no exiftool (or try mat2)."
+fi
+
+# what goes public: this branch and the tags. Pushing other branches too? RELEASE_REFS="HEAD --tags other-branch"
+REFS="${RELEASE_REFS:-HEAD --tags}"
+
+# a secret scanner knows hundreds of key formats our word list doesn't: the files going out, then every commit,
+# because the history goes public too. Betterleaks if you have it, else Gitleaks; neither sends anything anywhere.
+if command -v betterleaks >/dev/null; then LEAKS=betterleaks; FILES=fs; elif command -v gitleaks >/dev/null; then LEAKS=gitleaks; FILES=dir; else LEAKS=; fi
+if [ -n "$LEAKS" ]; then
+  if ! "$LEAKS" "$FILES" "$SCAN" --redact --no-banner; then echo "Stopped: $LEAKS found something that looks like a key or password (shown above, hidden)."; rm -f "dist/$NAME.zip"; exit 1; fi
+  if ! "$LEAKS" git . --log-opts="$REFS" --redact --no-banner; then echo "Stopped: $LEAKS found something in the history. Change that key or password first, then clean the history."; rm -f "dist/$NAME.zip"; exit 1; fi
+else
+  echo "Not scanned for keys: no gitleaks or betterleaks. Install one before a public release."
+fi
+
+# the history goes out with your names in it: every author and email on what you publish, checked against the list
+echo "Names and emails in the history you publish (they'll be public):"; git log $REFS --format='  %an <%ae>%n  %cn <%ce>' | sort -u
+if git log $REFS --format='%an <%ae>%n%cn <%ce>' | grep -a -i -E "$WORDS"; then echo "Stopped: a name or email above is on your list."; rm -f "dist/$NAME.zip"; exit 1; fi
+if git log $REFS -p | grep -a -i -q -E "$WORDS"; then echo "Stopped: an older commit contains a word from the list (git log $REFS -p | grep -i -E ... to find it)."; rm -f "dist/$NAME.zip"; exit 1; fi
+
 # sign it (minisign asks for the key's password), then the checksums last, so they match what goes up
 KEY="${MINISIGN_KEY:-$HOME/.minisign/makenotmolt.key}"
 if [ -f "$KEY" ] && command -v minisign >/dev/null; then
