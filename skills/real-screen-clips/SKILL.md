@@ -16,8 +16,9 @@ A short recording of the real screen can be the best shot in the video. It also 
 1. **Ask which screens you may use, every time,** and say how long (usually under 20 s). Never record a screen they're working on.
 2. **Use an empty workspace** (a "room"). Check it's empty before starting; if it isn't, stop.
 3. **Sound:** if the clip needs a player running, send its sound to a silent output made just for the recording (on PipeWire/PulseAudio: `pactl load-module module-null-sink`), never to their speakers or headphones. Remove it afterwards.
-4. **The app's own files** (its history, settings) live outside this project. Name each path to the person and ask before touching it; copy them into `build/backup/`, and put them back afterwards only after asking again, since they may have changed something in between.
-5. **Clean names:** play a copy of the file with a plain name and no tags (`ffmpeg -map_metadata -1`), so their account name or file paths don't show.
+4. **Subtitles off:** if the clip plays a video, turn the player's subtitles off for the recording (in mpv: `--sid=no --sub-auto=no`); a player can load a subtitle file it finds next to the video, and it shows up in the shot.
+5. **The app's own files** (its history, settings) live outside this project. Name each path to the person and ask before touching it; copy them into `build/backup/`, and put them back afterwards only after asking again, since they may have changed something in between.
+6. **Clean names:** play a copy of the file with a plain name and no tags (`ffmpeg -map_metadata -1`), so their account name or file paths don't show.
 
 ## While recording
 - Run the real action the way the shortcut does (the window manager's own command), not fake key presses.
