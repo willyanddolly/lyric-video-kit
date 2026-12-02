@@ -17,13 +17,13 @@ compatibility: Linux or macOS; Python 3.11+, ffmpeg, uv (downloads faster-whispe
 4. **Read what it reports.** `GUESSED` lines had no word Whisper understood (spoken bits, shouts, made-up words), so they were placed between their neighbors. `OUT OF ORDER` means a wrong match.
 5. Ask the person to listen at the reported times. Whisper's `.json` lists every word it heard with its time, so you can suggest times from that. Pin each fixed line with `--set N=seconds` and rerun.
 
-Spoken intros are often skipped. A second Whisper pass on just that stretch, with the expected words as `initial_prompt`, usually finds them. It can also "hear" the prompt, so have the person confirm by ear.
+Spoken intros are often skipped. **Don't hand Whisper the lyrics as a hint** (`initial_prompt`): it tends to paste them back instead of listening, so the times look sure and aren't. Time a skipped intro by ear, or run Whisper again on just that stretch with no hint, and have the person confirm it by ear.
 
 The example's own timing was made exactly this way: `--set 1=2.54 --set 2=5.12 --set 20=64.44 --set 26=84.40 --set 55=158.12 --set 56=161.56 --set 57=165.22`.
 
 **Repeated choruses fool the matcher.** When two choruses are word for word the same, it can put chorus 1's lines on chorus 2's times. If a whole block lands late, or many lines bunch up within a second, place each line yourself from the word times in the `.json` (`--set N=seconds` for each).
 
-**The take isn't always the lyric sheet.** A singer (or a music tool) can drop a word, add a crowd echo, or count to three instead of four. Ask the person to listen at the start, at every repeat, and anywhere Whisper heard something odd, then write the line the way it's sung, and note the change next to the lyrics.
+**The take isn't always the lyric sheet.** A singer (or a music tool) can drop a word, add a crowd echo, or count to three instead of four. Ask the person to listen at the start, at every repeat, and anywhere Whisper heard something odd, then ask which the screen should show: the lyric as written, or what was sung. It's their call; write the line that way, and note the change next to the lyrics.
 
 ## Common failures
 | What you see | What to do |
