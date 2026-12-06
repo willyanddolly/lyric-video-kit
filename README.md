@@ -46,7 +46,7 @@ It will read `AGENTS.md`, ask you about your song, pictures and feel, then go st
 4. **Preview and review:** fast previews, your notes, fixes
 5. **Captions and thumbnail**
 
-Any helper that reads files works. Free and open-source ones include OpenCode, Pi, Goose and Aider. The class *Make One Tonight* shows a real session recorded with Claude Code, our everyday helper; the kit works the same in any helper.
+Any helper that reads files works. Free and open-source ones include OpenCode, Pi, Goose and Aider. The class *Make One Tonight* shows a real session recorded with OpenCode and a free model, and compares it with the same session in Claude Code, our everyday helper; the kit works the same in any helper.
 
 ## Where things land
 Open the kit's folder while your helper works, and watch. That's the best way to learn what it's doing.
