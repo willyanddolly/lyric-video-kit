@@ -2,6 +2,9 @@
 
 What changed in each release, newest first. Dates are when it was released.
 
+## 1.0.2 (2026-12-11)
+- **Checking your download, in plain words:** the README's check is marked optional, explains the fingerprint (checksum) and the seal (signature), adds Mac and Windows commands, says what to do if something doesn't match, and gives a line to ask your helper.
+
 ## 1.0.1 (2026-12-11)
 - **Helpers find the skills by themselves, on Windows too:** `.agents/skills` and `.claude/skills` are now real copies of `skills/`, not links (links often arrive on Windows as plain text files). Change a skill in `skills/`, then run `python3 tools/sync-skills.py`; `tools/release.sh` stops if the copies differ.
 - **time-lyrics:** never hand Whisper the lyrics as a hint; you decide whether the lyric or the sung word goes on screen.
