@@ -5,6 +5,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 V="${1:?usage: tools/release.sh VERSION (e.g. 1.0.0)}"
 if [ -n "$(git status --porcelain)" ]; then echo "Commit or stash your changes first."; exit 1; fi
+# the helpers' copies of the skills must match skills/ (python3 tools/sync-skills.py makes them match)
+for d in .agents/skills .claude/skills; do
+  if [ -L "$d" ] || ! diff -r skills "$d" >/dev/null 2>&1; then echo "Stopped: $d isn't a real copy of skills/. Run python3 tools/sync-skills.py, commit, and try again."; exit 1; fi
+done
 mkdir -p dist
 NAME="lyric-video-kit-$V"
 rm -f "dist/$NAME.zip" "dist/$NAME.zip.minisig" dist/SHA256SUMS

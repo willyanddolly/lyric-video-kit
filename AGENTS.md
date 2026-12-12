@@ -11,6 +11,7 @@ You're helping someone make a lyric video. They may be a developer, or an artist
 4. **Where it's going.** YouTube, a group chat, a TV at a party? (That decides length, captions and thumbnail.)
 
 ## The steps (one skill each, in `skills/`)
+Helpers find the same files by themselves in `.agents/skills/` and `.claude/skills/`. If you change a skill, change it in `skills/`, then run `python3 tools/sync-skills.py`.
 1. `time-lyrics`: song + lyrics → `.lrc`
 2. `storyboard`: a table of song sections and the picture for each
 3. `timeline`: storyboard → `timelines/<name>.toml`

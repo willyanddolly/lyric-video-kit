@@ -80,7 +80,7 @@ What changed in each version is in `CHANGELOG.md`.
 | `timelines/example.toml` | the example video, every option commented |
 | `credits.toml` | every picture's license; rendering stops if one is missing |
 | `tools/` | `transcribe.py` (Whisper word times) and `make_lrc.py` (→ .lrc) |
-| `skills/` | one short guide per step, for your agent. Helpers find them by themselves: `.agents/skills` (Codex, Gemini CLI, OpenCode, Copilot, Pi) and `.claude/skills` (Claude Code) both point here |
+| `skills/` | one short guide per step, for your agent. Helpers find them by themselves: the same files are copied to `.agents/skills` (Codex, Gemini CLI, OpenCode, Copilot, Cursor, Pi) and `.claude/skills` (Claude Code). Change a skill here, then run `python3 tools/sync-skills.py` |
 | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | the agent's instructions; the last two just point to `AGENTS.md` |
 | `docs/how-it-works.md` | why it's built this way |
 | `example/` | the example song and its timed lyrics (not MIT; see its README) |
