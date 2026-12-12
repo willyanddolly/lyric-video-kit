@@ -68,7 +68,7 @@ To check the zip is really ours, check its signature too, with [minisign](https:
 public key from a second place, not from inside the zip: the About page at https://makenotmolt.com/about/#key or this
 repo's `minisign.pub` on GitHub. Put the zip and its `.minisig` file in one folder and run:
 ```
-minisign -Vm lyric-video-kit-1.0.0.zip -P RWTNyI5hQHua/+/adma7SEFhczD4c0Fg1IKRJY6QsP1uiH8p4VpAAO5M
+minisign -Vm lyric-video-kit-1.0.1.zip -P RWTNyI5hQHua/+/adma7SEFhczD4c0Fg1IKRJY6QsP1uiH8p4VpAAO5M
 ```
 `Signature and comment signature verified` means it's the file we signed. Anything else: don't use it, and tell us.
 What changed in each version is in `CHANGELOG.md`.
